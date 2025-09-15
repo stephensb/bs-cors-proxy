@@ -1,0 +1,13 @@
+# bs-cors-proxy.service.template
+[Unit]
+Description=Gunicorn instance to serve bs-cors-proxy
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/bs-cors-proxy/
+ExecStart=/opt/bs-cors-proxy/.venv/bin/gunicorn --workers 3 --bind unix:bs-cors-proxy.sock -m 007 bs-cors-proxy:app
+
+[Install]
+WantedBy=multi-user.target
